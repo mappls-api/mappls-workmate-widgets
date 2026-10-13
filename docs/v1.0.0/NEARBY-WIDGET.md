@@ -29,42 +29,32 @@ This approach minimizes integration effort and avoids requiring the customer app
 The integration follows a configuration-driven, SDK-managed architecture.
 
 ```mermaid
-flowchart TD
-    A["<div style='text-align:center;'><b>Customer Application (LTFS / IDFC)</b><br/><br/>Provides configuration, launches the widget, and handles callbacks</div>"]
-    B["<div style='text-align:center;'><b>MapplsNearbyClientOptions</b><br/><br/>Defines widget configuration and required customization</div>"]
-
-    subgraph Widget ["<div style='text-align:center; padding-bottom: 8px;'><b>MapplsNearbyClientFragment</b><br/><br/><span style='font-size:0.9em; font-weight:normal;'>Workmate Nearby Widget SDK — manages the complete UI and functionality</span></div>"]
-        direction TB
+flowchart TB
+ subgraph Widget["<div style=text-align:center; padding-bottom: 8px;><b>MapplsNearbyClientFragment</b><br><br><span style=font-size:0.9em; font-weight:normal;>Workmate Nearby Widget SDK — manages the complete UI and functionality</span></div>"]
+    direction TB
         D["Map Component"]
         E["Client Listing Card"]
         F["Search Functionality"]
         G["Filter Functionality"]
-
-        %% Enforces the 2x2 grid layout
-        D ~~~ E
-        F ~~~ G
-        D --- F
-        E --- G
-    end
-
-    H["<div style='text-align:center;'><b>IMapplsNearbyClientCallback</b><br/><br/>Returns the required result or event information to the customer application</div>"]
-    I["<div style='text-align:center;'><b>Customer Application Handling</b><br/><br/>Executes application-specific actions based on the callback</div>"]
-
-    A --> B
+  end
+    D ~~~ E
+    F ~~~ G
+    D --- F
+    E --- G
+    A@{ label: "<div style=\"text-align:center;\"><b>Customer Application (LTFS / IDFC)</b><br><br>Provides configuration, launches the widget, and handles callbacks</div>" } --> B@{ label: "<div style=\"text-align:center;\"><b>MapplsNearbyClientOptions</b><br><br>Defines widget configuration and required customization</div>" }
     B --> Widget
-    Widget --> H
-    H --> I
+    Widget --> H@{ label: "<div style=\"text-align:center;\"><b>IMapplsNearbyClientCallback</b><br><br>Returns the required result or event information to the customer application</div>" }
+    H --> I@{ label: "<div style=\"text-align:center;\"><b>Customer Application Handling</b><br><br>Executes application-specific actions based on the callback</div>" }
 
-    %% Hide helper alignment links
-    linkStyle 0,1,2,3 stroke-width:0px;
-
-    %% Styling
-    classDef default fill:#121212,stroke:#ffffff,stroke-width:1px,color:#ffffff;
-    classDef innerCard fill:#1e1e1e,stroke:#ffffff,stroke-width:1px,color:#ffffff;
-    
-    class A,B,H,I default;
-    class D,E,F,G innerCard;
-    style Widget fill:#181818,stroke:#ffffff,stroke-width:1.5px,color:#ffffff;
+    A@{ shape: rect}
+    B@{ shape: rect}
+    H@{ shape: rect}
+    I@{ shape: rect}
+    style Widget fill:#ffffff,stroke:currentColor,stroke-width:1px
+    linkStyle 0 stroke-width:0px,fill:none
+    linkStyle 1 stroke-width:0px,fill:none
+    linkStyle 2 stroke-width:0px,fill:none
+    linkStyle 3 stroke-width:0px,fill:none
 ```
 
 
