@@ -2,8 +2,6 @@
 
 # Workmate Nearby UI Widget v1.0.0 — Android
 
-**Technical High-Level Design Document — LTFS & IDFC**
-
 Field-force Nearby Client UI Widget for Android Applications.
 
 The **Workmate Nearby UI Widget** provides a complete, reusable UI component for Nearby Client functionality, including map rendering, client listing, search, filtering, and client selection. Built on top of the Mappls Mapping Platform and Workmate Core SDK, this widget enables distributed field teams to locate, inspect, and interact with nearby clients seamlessly.
