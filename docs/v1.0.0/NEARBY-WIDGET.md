@@ -4,8 +4,6 @@
 
 [Back to Documentation](README.md)
 
-**Technical High-Level Design Document — LTFS & IDFC**
-
 This document details the architecture, component specifications, integration flow, responsibility boundary, and lifecycle contracts for the **Workmate Nearby UI Widget** on Android.
 
 The Workmate Nearby UI Widget has multiple dependencies, including a core dependency on the **Workmate SDK** and the **Mappls Mapping Platform**.
